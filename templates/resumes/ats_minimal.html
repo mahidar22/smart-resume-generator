@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;500;600;700&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        @page {
+            size: A4;
+            margin: 0;
+        }
+
+        body {
+            font-family: 'Source Sans 3', Arial, Helvetica, sans-serif;
+            font-size: 10.5pt;
+            line-height: 1.45;
+            color: #1a1a1a;
+            background: #ffffff;
+            padding: 44px 52px;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        /* ═══ HEADER ═══ */
+        .header {
+            text-align: center;
+            padding-bottom: 14px;
+            margin-bottom: 18px;
+            border-bottom: 2.5px solid #1a1a1a;
+        }
+
+        .header h1 {
+            font-size: 26pt;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: #0d0d0d;
+            margin-bottom: 8px;
+        }
+
+        .contact-line {
+            font-size: 10pt;
+            color: #333;
+            letter-spacing: 0.3px;
+        }
+
+        .contact-line .separator {
+            margin: 0 8px;
+            color: #999;
+        }
+
+        .links-line {
+            font-size: 9.5pt;
+            margin-top: 5px;
+            color: #444;
+        }
+
+        .links-line a {
+            color: #2a2a2a;
+            text-decoration: none;
+            border-bottom: 0.5px solid #999;
+            padding-bottom: 0.5px;
+        }
+
+        .links-line .separator {
+            margin: 0 10px;
+            color: #bbb;
+        }
+
+        /* ═══ SECTIONS ═══ */
+        .section {
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: 11.5pt;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            color: #1a1a1a;
+            padding-bottom: 4px;
+            margin-bottom: 10px;
+            border-bottom: 1.5px solid #cccccc;
+        }
+
+        /* ═══ SUMMARY ═══ */
+        .summary-text {
+            font-size: 10.5pt;
+            color: #2a2a2a;
+            line-height: 1.55;
+            text-align: justify;
+        }
+
+        /* ═══ ENTRIES ═══ */
+        .entry {
+            margin-bottom: 12px;
+            page-break-inside: avoid;
+        }
+
+        .entry:last-child {
+            margin-bottom: 0;
+        }
+
+        .entry-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 1px;
+        }
+
+        .entry-position {
+            font-size: 11pt;
+            font-weight: 700;
+            color: #111;
+        }
+
+        .entry-company {
+            font-size: 10.5pt;
+            font-weight: 400;
+            color: #333;
+            font-style: italic;
+        }
+
+        .entry-date {
+            font-size: 9.5pt;
+            color: #555;
+            white-space: nowrap;
+            font-weight: 500;
+        }
+
+        .entry-bullets {
+            list-style: none;
+            padding: 0;
+            margin-top: 4px;
+        }
+
+        .entry-bullets li {
+            font-size: 10.2pt;
+            color: #222;
+            padding-left: 16px;
+            position: relative;
+            margin-bottom: 3px;
+            line-height: 1.45;
+        }
+
+        .entry-bullets li::before {
+            content: "▪";
+            position: absolute;
+            left: 0;
+            color: #555;
+            font-size: 8pt;
+            top: 1px;
+        }
+
+        /* ═══ SKILLS ═══ */
+        .skills-text {
+            font-size: 10.5pt;
+            color: #222;
+            line-height: 1.6;
+        }
+
+        .skills-label {
+            font-weight: 600;
+            color: #111;
+        }
+
+        /* ═══ PROJECTS ═══ */
+        .project-title {
+            font-weight: 700;
+            font-size: 10.5pt;
+            color: #111;
+        }
+
+        .project-tech {
+            font-size: 9.5pt;
+            color: #555;
+            font-style: italic;
+        }
+
+        .project-links {
+            font-size: 9pt;
+            color: #444;
+            margin-top: 1px;
+        }
+
+        .project-links a {
+            color: #333;
+            text-decoration: none;
+            border-bottom: 0.5px solid #aaa;
+        }
+
+        .project-desc {
+            font-size: 10.2pt;
+            color: #222;
+            margin-top: 2px;
+            line-height: 1.45;
+        }
+
+        /* ═══ EDUCATION ═══ */
+        .edu-degree {
+            font-weight: 700;
+            font-size: 10.5pt;
+        }
+
+        .edu-school {
+            font-style: italic;
+            color: #333;
+        }
+
+        .edu-gpa {
+            font-size: 9.5pt;
+            color: #555;
+        }
+
+        @media print {
+            body { padding: 0; }
+            .section { page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ═══ HEADER ═══ -->
+    <div class="header">
+        <h1>{{ personalInfo.firstName }} {{ personalInfo.lastName }}</h1>
+        <div class="contact-line">
+            {% if personalInfo.email %}{{ personalInfo.email }}{% endif %}
+            {% if personalInfo.phone %}<span class="separator">│</span>{{ personalInfo.phone }}{% endif %}
+            {% if personalInfo.location %}<span class="separator">│</span>{{ personalInfo.location }}{% endif %}
+        </div>
+        {% if links %}
+        <div class="links-line">
+            {% for link in links %}
+            <a href="{{ link.url }}">{{ link.label }}</a>
+            {% if not loop.last %}<span class="separator">·</span>{% endif %}
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- ═══ SUMMARY ═══ -->
+    {% if summary %}
+    <div class="section">
+        <div class="section-title">Professional Summary</div>
+        <p class="summary-text">{{ summary }}</p>
+    </div>
+    {% endif %}
+
+    <!-- ═══ EXPERIENCE ═══ -->
+    {% if experience %}
+    <div class="section">
+        <div class="section-title">Professional Experience</div>
+        {% for exp in experience %}
+        <div class="entry">
+            <div class="entry-top">
+                <div>
+                    <span class="entry-position">{{ exp.position }}</span>
+                    <span class="entry-company"> — {{ exp.company }}</span>
+                </div>
+                <span class="entry-date">{{ exp.startDate }} — {{ exp.endDate }}</span>
+            </div>
+            {% if exp.bullets %}
+            <ul class="entry-bullets">
+                {% for bullet in exp.bullets %}
+                    {% if bullet %}<li>{{ bullet }}</li>{% endif %}
+                {% endfor %}
+            </ul>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- ═══ SKILLS ═══ -->
+    {% if technicalSkills %}
+    <div class="section">
+        <div class="section-title">Technical Skills</div>
+        <p class="skills-text">
+            <span class="skills-label">Technologies:</span> {{ technicalSkills | join(' · ') }}
+        </p>
+    </div>
+    {% endif %}
+
+    <!-- ═══ PROJECTS ═══ -->
+    {% if projects %}
+    <div class="section">
+        <div class="section-title">Projects</div>
+        {% for proj in projects %}
+        <div class="entry">
+            <div class="entry-top">
+                <div>
+                    <span class="project-title">{{ proj.name }}</span>
+                    {% if proj.techStack %}
+                    <span class="project-tech"> — {{ proj.techStack | join(', ') }}</span>
+                    {% endif %}
+                </div>
+                <div class="project-links">
+                    {% if proj.githubUrl %}<a href="{{ proj.githubUrl }}">GitHub</a>{% endif %}
+                    {% if proj.githubUrl and proj.liveUrl %} · {% endif %}
+                    {% if proj.liveUrl %}<a href="{{ proj.liveUrl }}">Live Demo</a>{% endif %}
+                </div>
+            </div>
+            {% if proj.description %}
+            <p class="project-desc">{{ proj.description }}</p>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- ═══ EDUCATION ═══ -->
+    {% if education %}
+    <div class="section">
+        <div class="section-title">Education</div>
+        {% for edu in education %}
+        <div class="entry">
+            <div class="entry-top">
+                <div>
+                    <span class="edu-degree">{{ edu.degree }}{% if edu.field %} in {{ edu.field }}{% endif %}</span>
+                    <span class="edu-school"> — {{ edu.institution }}</span>
+                </div>
+                <span class="entry-date">{{ edu.endDate }}</span>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+</body>
+</html>

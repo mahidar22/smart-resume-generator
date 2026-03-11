@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Resume Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="/" class="logo">📄 Smart<span>Resume</span></a>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/builder" class="btn btn-primary btn-sm">Build Resume</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <h1>Smart <span>Resume</span><br>Generator</h1>
+        <p>Build ATS-optimized and creative resumes in minutes. No database. No signup. Completely free.</p>
+        <div class="hero-buttons">
+            <a href="/builder" class="btn btn-primary">Start Building →</a>
+        </div>
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-number">2</div>
+                <div class="stat-label">Templates</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">ATS Compatible</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">Free</div>
+                <div class="stat-label">Forever</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+        <h2>Everything You Need</h2>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="icon">📄</div>
+                <h3>ATS Resume</h3>
+                <p>Clean single-column layout that passes all ATS parsers.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">🎨</div>
+                <h3>Creative Resume</h3>
+                <p>Two-column modern design for portfolios and referrals.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">👁️</div>
+                <h3>Live Preview</h3>
+                <p>See exactly how your resume looks before downloading.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">📥</div>
+                <h3>PDF Download</h3>
+                <p>Save as PDF using your browser's print dialog.</p>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Builder - Smart Resume Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="/" class="logo">📄 Smart<span>Resume</span></a>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/builder" class="btn btn-primary btn-sm">Build Resume</a>
+        </div>
+    </nav>
+
+    <div class="builder-container">
+        <h1>Resume Builder</h1>
+
+        <!-- LinkedIn PDF Upload -->
+        <div class="form-section" style="background:linear-gradient(135deg,#eef2ff,#e0e7ff);border-color:#c7d2fe;">
+            <h2>🔗 Import from LinkedIn</h2>
+            <p style="font-size:13px;color:#555;margin-bottom:6px;">
+                <strong>How to get your LinkedIn PDF:</strong>
+            </p>
+            <ol style="font-size:12px;color:#666;margin-bottom:16px;padding-left:20px;line-height:1.8;">
+                <li>Go to <a href="https://linkedin.com" target="_blank" style="color:#4f46e5;">linkedin.com</a> → Your Profile</li>
+                <li>Click the <strong>"More"</strong> button (next to "Open to")</li>
+                <li>Click <strong>"Save to PDF"</strong></li>
+                <li>Upload the downloaded PDF below ⬇️</li>
+            </ol>
+            <div style="display:flex;gap:8px;align-items:center;">
+                <label for="linkedin-pdf" class="btn btn-secondary" style="cursor:pointer;margin:0;">
+                    📎 Choose LinkedIn PDF
+                </label>
+                <input type="file" id="linkedin-pdf" accept=".pdf" style="display:none;"
+                    onchange="handleLinkedInPDF(this)">
+                <span id="linkedin-file-name" style="font-size:13px;color:#666;"></span>
+            </div>
+            <button class="btn btn-primary" id="linkedin-upload-btn" onclick="uploadLinkedInPDF()"
+                style="margin-top:12px;display:none;">
+                🔗 Import Data from PDF
+            </button>
+            <div id="linkedin-status" style="margin-top:12px;"></div>
+        </div>
+
+        <!-- GitHub Import -->
+        <div class="form-section" id="github-section" style="background:linear-gradient(135deg,#f0fdf4,#dcfce7);border-color:#bbf7d0;">
+            <h2>🐙 Import from GitHub</h2>
+            <p style="font-size:13px;color:#555;margin-bottom:12px;">
+                Enter your GitHub URL to automatically import your projects, skills, and profile info.
+            </p>
+            <div style="display:flex;gap:8px;">
+                <input type="url" id="githubUrl" placeholder="https://github.com/your-username"
+                    style="flex:1;padding:10px 14px;border:1px solid #bbf7d0;border-radius:8px;font-size:14px;outline:none;"
+                    onchange="updatePersonalInfo('githubUrl', this.value)">
+                <button class="btn btn-primary" id="github-import-btn" onclick="importGitHub()"
+                    style="background:#16a34a;">
+                    🐙 Import from GitHub
+                </button>
+            </div>
+        </div>
+
+        <!-- Personal Info -->
+        <div class="form-section">
+            <h2>👤 Personal Information</h2>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>First Name *</label>
+                    <input type="text" id="firstName" placeholder="John"
+                        onchange="updatePersonalInfo('firstName', this.value)">
+                </div>
+                <div class="form-group">
+                    <label>Last Name *</label>
+                    <input type="text" id="lastName" placeholder="Doe"
+                        onchange="updatePersonalInfo('lastName', this.value)">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="email" placeholder="john@example.com"
+                        onchange="updatePersonalInfo('email', this.value)">
+                </div>
+                <div class="form-group">
+                    <label>Phone</label>
+                    <input type="text" id="phone" placeholder="+1 555-1234"
+                        onchange="updatePersonalInfo('phone', this.value)">
+                </div>
+                <div class="form-group full-width">
+                    <label>Location</label>
+                    <input type="text" id="location" placeholder="San Francisco, CA"
+                        onchange="updatePersonalInfo('location', this.value)">
+                </div>
+                <div class="form-group full-width">
+                    <label>Professional Summary</label>
+                    <textarea id="summary" rows="3"
+                        placeholder="Experienced software engineer with 5+ years..."
+                        onchange="updateSummary(this.value)"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Deploy & Portfolio Links -->
+        <div class="form-section">
+            <h2>🌐 Portfolio & Deploy Links</h2>
+            <p style="font-size:13px;color:#555;margin-bottom:16px;">
+                Add your live project links. These will appear on your resume as clickable links.
+            </p>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Portfolio Website</label>
+                    <input type="url" id="portfolioUrl" placeholder="https://johndoe.dev"
+                        onchange="updatePersonalInfo('portfolioUrl', this.value)"
+                        onblur="validateLink('portfolioUrl')">
+                    <small id="portfolioUrl-status" style="font-size:11px;margin-top:2px;"></small>
+                </div>
+                <div class="form-group">
+                    <label>Vercel Deployment</label>
+                    <input type="url" id="vercelUrl" placeholder="https://myapp.vercel.app"
+                        onchange="updatePersonalInfo('vercelUrl', this.value)"
+                        onblur="validateLink('vercelUrl')">
+                    <small id="vercelUrl-status" style="font-size:11px;margin-top:2px;"></small>
+                </div>
+                <div class="form-group">
+                    <label>Netlify Deployment</label>
+                    <input type="url" id="netlifyUrl" placeholder="https://myapp.netlify.app"
+                        onchange="updatePersonalInfo('netlifyUrl', this.value)"
+                        onblur="validateLink('netlifyUrl')">
+                    <small id="netlifyUrl-status" style="font-size:11px;margin-top:2px;"></small>
+                </div>
+                <div class="form-group">
+                    <label>Render Deployment</label>
+                    <input type="url" id="renderUrl" placeholder="https://myapp.onrender.com"
+                        onchange="updatePersonalInfo('renderUrl', this.value)"
+                        onblur="validateLink('renderUrl')">
+                    <small id="renderUrl-status" style="font-size:11px;margin-top:2px;"></small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Experience -->
+        <div class="form-section">
+            <h2>💼 Work Experience</h2>
+            <div id="experience-list"></div>
+            <button class="add-btn" onclick="addExperience()">+ Add Experience</button>
+        </div>
+
+        <!-- Education -->
+        <div class="form-section">
+            <h2>🎓 Education</h2>
+            <div id="education-list"></div>
+            <button class="add-btn" onclick="addEducation()">+ Add Education</button>
+        </div>
+
+        <!-- Skills -->
+        <div class="form-section">
+            <h2>🛠️ Skills</h2>
+            <div class="skill-input-row">
+                <input type="text" id="skill-input" placeholder="Type a skill and press Enter"
+                    onkeydown="handleSkillKeydown(event)">
+                <button class="btn btn-primary btn-sm" onclick="addSkill()">Add</button>
+            </div>
+            <div class="skill-tags" id="skills-tags"></div>
+        </div>
+
+        <!-- Projects -->
+        <div class="form-section">
+            <h2>🚀 Projects</h2>
+            <p style="font-size:13px;color:#555;margin-bottom:12px;">
+                Projects imported from GitHub will appear here. You can edit or add more.
+            </p>
+            <div id="projects-list"></div>
+            <button class="add-btn" onclick="addProject()">+ Add Project</button>
+        </div>
+
+        <!-- Template Selector -->
+        <div class="form-section">
+            <h2>🎨 Choose Template</h2>
+            <div class="template-grid" style="grid-template-columns: repeat(3, 1fr);">
+                <div class="template-card selected" data-id="ats_minimal" onclick="selectTemplate('ats_minimal')">
+                    <div class="template-icon">📄</div>
+                    <div class="template-name">ATS Minimal</div>
+                    <span class="template-badge badge-ats">ATS</span>
+                    <p style="font-size:11px;color:#666;margin-top:6px;">Clean. Simple. Passes every ATS parser.</p>
+                </div>
+                <div class="template-card" data-id="ats_professional" onclick="selectTemplate('ats_professional')">
+                    <div class="template-icon">📋</div>
+                    <div class="template-name">ATS Professional</div>
+                    <span class="template-badge badge-ats">ATS</span>
+                    <p style="font-size:11px;color:#666;margin-top:6px;">Polished serif design for corporate roles.</p>
+                </div>
+                <div class="template-card" data-id="ats_technical" onclick="selectTemplate('ats_technical')">
+                    <div class="template-icon">💻</div>
+                    <div class="template-name">ATS Technical</div>
+                    <span class="template-badge badge-ats">ATS</span>
+                    <p style="font-size:11px;color:#666;margin-top:6px;">Developer-focused with tech chips.</p>
+                </div>
+                <div class="template-card" data-id="creative_modern" onclick="selectTemplate('creative_modern')">
+                    <div class="template-icon">🎨</div>
+                    <div class="template-name">Modern Creative</div>
+                    <span class="template-badge badge-creative">Creative</span>
+                    <p style="font-size:11px;color:#666;margin-top:6px;">Sidebar layout with skill bars.</p>
+                </div>
+                <div class="template-card" data-id="creative_elegant" onclick="selectTemplate('creative_elegant')">
+                    <div class="template-icon">✨</div>
+                    <div class="template-name">Elegant Clean</div>
+                    <span class="template-badge badge-creative">Creative</span>
+                    <p style="font-size:11px;color:#666;margin-top:6px;">Serif fonts, gold accents, refined look.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <button class="btn btn-secondary" onclick="showPreview()">👁️ Preview</button>
+            <button class="btn btn-primary" id="download-btn" onclick="downloadPDF()">📥 Download PDF</button>
+        </div>
+    </div>
+
+    <!-- Preview Modal -->
+    <div class="modal-overlay" id="preview-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Resume Preview</h3>
+                <button class="modal-close" onclick="closePreview()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="loading" id="preview-loading">Loading preview...</div>
+                <iframe id="preview-iframe" style="display:none;"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+
+</body>
+</html>

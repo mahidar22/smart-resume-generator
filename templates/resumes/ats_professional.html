@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Open+Sans:wght@300;400;500;600;700&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        @page { size: A4; margin: 0; }
+
+        body {
+            font-family: 'Open Sans', Arial, sans-serif;
+            font-size: 10pt;
+            line-height: 1.5;
+            color: #1a1a1a;
+            background: #fff;
+            padding: 40px 48px;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        /* ═══ HEADER ═══ */
+        .header {
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #1a2744;
+        }
+
+        .header h1 {
+            font-family: 'Merriweather', Georgia, serif;
+            font-size: 28pt;
+            font-weight: 700;
+            color: #1a2744;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+
+        .header-subtitle {
+            font-size: 12pt;
+            color: #4a6fa5;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+        }
+
+        .contact-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 20px;
+            font-size: 9.5pt;
+            color: #444;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .contact-item a {
+            color: #4a6fa5;
+            text-decoration: none;
+        }
+
+        /* ═══ SECTIONS ═══ */
+        .section {
+            margin-bottom: 18px;
+            page-break-inside: avoid;
+        }
+
+        .section-title {
+            font-family: 'Merriweather', Georgia, serif;
+            font-size: 12pt;
+            font-weight: 700;
+            color: #1a2744;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding-bottom: 5px;
+            margin-bottom: 12px;
+            border-bottom: 1.5px solid #d0d8e4;
+        }
+
+        /* ═══ SUMMARY ═══ */
+        .summary {
+            font-size: 10.5pt;
+            color: #2a2a2a;
+            line-height: 1.6;
+            padding: 10px 14px;
+            background: #f8f9fb;
+            border-left: 3px solid #4a6fa5;
+            border-radius: 0 4px 4px 0;
+        }
+
+        /* ═══ ENTRIES ═══ */
+        .entry {
+            margin-bottom: 14px;
+        }
+
+        .entry-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+
+        .entry-title {
+            font-weight: 700;
+            font-size: 11pt;
+            color: #1a2744;
+        }
+
+        .entry-org {
+            font-weight: 400;
+            color: #4a6fa5;
+            font-size: 10.5pt;
+        }
+
+        .entry-date {
+            font-size: 9.5pt;
+            color: #666;
+            white-space: nowrap;
+            font-weight: 500;
+        }
+
+        .entry-location {
+            font-size: 9pt;
+            color: #888;
+            font-style: italic;
+        }
+
+        ul.bullets {
+            list-style: none;
+            padding: 0;
+            margin-top: 5px;
+        }
+
+        ul.bullets li {
+            font-size: 10pt;
+            padding-left: 18px;
+            position: relative;
+            margin-bottom: 3.5px;
+            line-height: 1.5;
+            color: #2a2a2a;
+        }
+
+        ul.bullets li::before {
+            content: "—";
+            position: absolute;
+            left: 0;
+            color: #4a6fa5;
+            font-weight: 700;
+        }
+
+        /* ═══ SKILLS ═══ */
+        .skills-row {
+            margin-bottom: 6px;
+        }
+
+        .skills-category {
+            font-weight: 600;
+            color: #1a2744;
+            font-size: 10pt;
+        }
+
+        .skills-list {
+            font-size: 10pt;
+            color: #333;
+        }
+
+        /* ═══ PROJECTS ═══ */
+        .project-meta {
+            display: flex;
+            gap: 12px;
+            margin-top: 2px;
+        }
+
+        .project-meta a {
+            font-size: 9pt;
+            color: #4a6fa5;
+            text-decoration: none;
+        }
+
+        .project-meta a:hover {
+            text-decoration: underline;
+        }
+
+        .project-desc {
+            font-size: 10pt;
+            color: #333;
+            margin-top: 3px;
+            line-height: 1.5;
+        }
+
+        .project-stack {
+            font-size: 9pt;
+            color: #666;
+            font-style: italic;
+            margin-top: 2px;
+        }
+
+        @media print {
+            body { padding: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>{{ personalInfo.firstName }} {{ personalInfo.lastName }}</h1>
+        <div class="contact-grid">
+            {% if personalInfo.email %}<span class="contact-item">{{ personalInfo.email }}</span>{% endif %}
+            {% if personalInfo.phone %}<span class="contact-item">{{ personalInfo.phone }}</span>{% endif %}
+            {% if personalInfo.location %}<span class="contact-item">{{ personalInfo.location }}</span>{% endif %}
+            {% if links %}
+                {% for link in links %}
+                <span class="contact-item"><a href="{{ link.url }}">{{ link.label }}</a></span>
+                {% endfor %}
+            {% endif %}
+        </div>
+    </div>
+
+    {% if summary %}
+    <div class="section">
+        <div class="section-title">Executive Summary</div>
+        <div class="summary">{{ summary }}</div>
+    </div>
+    {% endif %}
+
+    {% if experience %}
+    <div class="section">
+        <div class="section-title">Professional Experience</div>
+        {% for exp in experience %}
+        <div class="entry">
+            <div class="entry-row">
+                <div>
+                    <span class="entry-title">{{ exp.position }}</span>
+                    <span class="entry-org"> | {{ exp.company }}</span>
+                </div>
+                <span class="entry-date">{{ exp.startDate }} – {{ exp.endDate }}</span>
+            </div>
+            {% if exp.bullets %}
+            <ul class="bullets">
+                {% for bullet in exp.bullets %}
+                    {% if bullet %}<li>{{ bullet }}</li>{% endif %}
+                {% endfor %}
+            </ul>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if education %}
+    <div class="section">
+        <div class="section-title">Education</div>
+        {% for edu in education %}
+        <div class="entry">
+            <div class="entry-row">
+                <div>
+                    <span class="entry-title">{{ edu.degree }}{% if edu.field %} in {{ edu.field }}{% endif %}</span>
+                    <span class="entry-org"> | {{ edu.institution }}</span>
+                </div>
+                <span class="entry-date">{{ edu.endDate }}</span>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if technicalSkills %}
+    <div class="section">
+        <div class="section-title">Core Competencies</div>
+        <div class="skills-row">
+            <span class="skills-list">{{ technicalSkills | join('  ·  ') }}</span>
+        </div>
+    </div>
+    {% endif %}
+
+    {% if projects %}
+    <div class="section">
+        <div class="section-title">Key Projects</div>
+        {% for proj in projects %}
+        <div class="entry">
+            <div class="entry-row">
+                <span class="entry-title">{{ proj.name }}</span>
+                <div class="project-meta">
+                    {% if proj.githubUrl %}<a href="{{ proj.githubUrl }}">↗ Source</a>{% endif %}
+                    {% if proj.liveUrl %}<a href="{{ proj.liveUrl }}">↗ Live</a>{% endif %}
+                </div>
+            </div>
+            {% if proj.techStack %}
+            <div class="project-stack">{{ proj.techStack | join(' · ') }}</div>
+            {% endif %}
+            {% if proj.description %}
+            <p class="project-desc">{{ proj.description }}</p>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+</body>
+</html>
